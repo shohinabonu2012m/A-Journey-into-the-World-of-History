@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarix olamiga sayohat</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f1e8;
+    color: #292b36;
+}
+
+header {
+    background: linear-gradient(120deg, #182c4c, #76532f);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+nav {
+    background: #182c4c;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #76532f;
+    margin-bottom: 20px;
+}
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.topic {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px #00000015;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.topic:hover {
+    transform: translateY(-6px);
+    border-color: #b18a54;
+}
+
+.topic .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.topic h3 {
+    color: #182c4c;
+    margin-bottom: 10px;
+}
+
+.topic p {
+    color: #666;
+}
+
+#lesson {
+    display: none;
+    background: white;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+#lesson h2 {
+    font-size: 27px;
+}
+
+#lesson p {
+    line-height: 1.8;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    background: #182c4c;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #a2763f;
+}
+
+.video-area {
+    margin-top: 30px;
+}
+
+footer {
+    background: #182c4c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 27px;
+    }
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏛️ Tarix olamiga sayohat</h1>
+    <p>O'tmishni o'rganamiz, kelajakni yaratamiz!</p>
+</header>
+
+<nav>
+    <a href="#">Bosh sahifa</a>
+    <a href="#mavzular">Mavzular</a>
+    <a href="#lesson">Darslar</a>
+</nav>
+
+<div class="container">
+
+    <h2 id="mavzular">📚 Tarixiy mavzularni tanlang</h2>
+
+    <div class="topics">
+
+        <div class="topic" onclick="openLesson('silk')">
+            <div class="emoji">🐪</div>
+            <h3>Buyuk Ipak yo'li</h3>
+            <p>Qadimgi savdo yo'llari tarixi</p>
+        </div>
+
+        <div class="topic" onclick="openLesson('temur')">
+            <div class="emoji">👑</div>
+            <h3>Amir Temur</h3>
+            <p>Buyuk davlat arbobi hayoti</p>
+        </div>
+
+        <div class="topic" onclick="openLesson('egypt')">
+            <div class="emoji">🏺</div>
+            <h3>Qadimgi Misr</h3>
+            <p>Fir'avnlar va piramidalar</p>
+        </div>
+              
+    <div class="topic" onclick="openLesson('xorazm')">
+    <div class="emoji">🏰</div>
+    <h3>Xorazmshohlar davlati</h3>
+    <p>Buyuk Xorazmshohlar tarixi</p>
+</div>
+
+    </div>
+
+    <section id="lesson">
+        <h2 id="lessonTitle"></h2>
+
+        <p id="lessonText"></p>
+
+        <div class="buttons">
+            <button onclick="speakText()">🔊 Audioni eshitish</button>
+            <button onclick="stopAudio()">⏹ To'xtatish</button>
+            <button onclick="watchVideo()">▶ Videoni ko'rish</button>
+        </div>
+     <button onclick="goHome()">🏠 Bosh sahifaga qaytish</button
+
+        <div class="video-area">
+            <h3>🎬 Mavzuga oid video</h3>
+            <p>Videolarni ko'rish uchun quyidagi tugmani bosing.</p>
+            <button onclick="watchVideo()">YouTube videosini ochish</button>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Tarix olamiga sayohat</p>
+    <p>Bilim — eng katta boylik!</p>
+</footer>
+
+<script>
+
+const lessons = {
+
+    silk: {
+        title: "🐪 Buyuk Ipak yo'li",
+        text: `Buyuk Ipak yo'li qadimda Sharq va G'arb mamlakatlarini
+        bog'lab turgan savdo yo'llari tizimi bo'lgan.
+        Bu yo'l orqali Xitoy, Markaziy Osiyo, Hindiston va Yevropa
+        mamlakatlari o'zaro savdo va madaniy aloqalar olib borgan.
+        Ipak, ziravorlar, qimmatbaho buyumlar va boshqa mahsulotlar
+        tashilgan. Samarqand, Buxoro va Toshkent kabi shaharlar
+        ushbu yo'lning muhim markazlari bo'lgan.`,
+        video: "Buyuk Ipak yo'li tarixi"
+    },
+
+    temur: {
+        title: "👑 Amir Temur va Temuriylar",
+        text: `Amir Temur 1336-yilda Kesh vohasida tug'ilgan.
+        U yirik davlat arbobi va sarkarda bo'lgan.
+        1370-yilda Movarounnahrda hokimiyatni qo'lga kiritgan.
+        Samarqandni o'z davlatining poytaxtiga aylantirgan.
+        Uning davrida me'morchilik, ilm-fan va hunarmandchilik
+        rivojlangan. Temuriylar davri tariximizda muhim o'rin tutadi.`,
+        video: "Amir Temur hayoti va faoliyati"
+    },
+
+    egypt: {
+        title: "🏺 Qadimgi Misr tarixi",
+        text: `Qadimgi Misr dunyoning eng qadimiy sivilizatsiyalaridan
+        biri hisoblanadi. U Nil daryosi bo'yida shakllangan.
+        Misrliklar piramidalar, ibodatxonalar va boshqa ulkan
+        inshootlar qurganlar. Ular yozuv, matematika, astronomiya
+        va tibbiyot sohalarida ham katta yutuqlarga erishganlar.
+        Fir'avnlar Qadimgi Misr hukmdorlari bo'lgan.`,
+        video: "Qadimgi Misr sivilizatsiyasi tarixi"
+    },
+   xorazm: {
+    title: "🏰 Xorazmshohlar davlati",
+    text: `Xorazmshohlar davlati Markaziy Osiyo tarixida
+    muhim o'rin egallagan davlatlardan biridir.
+    Anushteginiylar sulolasi XII asr oxiri va XIII asr
+    boshlarida o'z qudratining yuqori cho'qqisiga
+    erishgan. Ayniqsa, Alouddin Muhammad Xorazmshoh
+    davrida davlat hududi kengaygan.
+    1219-yilda Chingizxon qo'shinlarining bosqini
+    boshlangan. Bu voqealar davlat tarixiga katta
+    ta'sir ko'rsatgan.`,
+    video: "Xorazmshohlar davlati tarixi"
+}
+
+};
+
+let currentLesson = null;
+
+function openLesson(key) {
+    currentLesson = lessons[key];
+
+    document.getElementById("lessonTitle").innerText =
+        currentLesson.title;
+
+    document.getElementById("lessonText").innerText =
+        currentLesson.text;
+
+    document.getElementById("lesson").style.display = "block";
+
+    document.getElementById("lesson").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function speakText() {
+    if (!currentLesson) return;
+
+    if (!("speechSynthesis" in window)) {
+        alert("Brauzeringiz audio funksiyasini qo'llab-quvvatlamaydi.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(
+        currentLesson.title + ". " + currentLesson.text
+    );
+
+    speech.lang = "uz-UZ";
+    speech.rate = 0.9;
+
+    speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+    speechSynthesis.cancel();
+}
+
+function watchVideo() {
+    if (!currentLesson) return;
+
+    let url = "https://www.youtube.com/results?search_query="
+        + encodeURIComponent(currentLesson.video);
+
+    window.open(url, "_blank");
+}
+function goHome() {
+    document.getElementById("lesson").style.display = "none";
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+    speechSynthesis.cancel();
+}
+
+</script>
+
+</body>
+</html>
